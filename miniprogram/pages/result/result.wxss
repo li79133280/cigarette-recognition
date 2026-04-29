@@ -1,0 +1,174 @@
+/* pages/result/result.wxss */
+.result-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30rpx;
+}
+
+.result-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.result-image {
+  width: 100%;
+  max-height: 400rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+  margin-bottom: 30rpx;
+}
+
+.main-result {
+  text-align: center;
+  padding: 40rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  margin-bottom: 30rpx;
+}
+
+.result-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 16rpx;
+}
+
+.result-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 置信度 */
+.confidence-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.confidence-bar {
+  height: 24rpx;
+  background: #e6e6e6;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #1890ff, #36cfc9);
+  border-radius: 12rpx;
+  transition: width 0.5s;
+}
+
+.confidence-text {
+  text-align: right;
+  font-size: 28rpx;
+  color: #1890ff;
+  font-weight: bold;
+}
+
+/* 详细信息 */
+.detail-list {
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 匹配结果 */
+.matches-section {
+  margin-top: 30rpx;
+}
+
+.match-list {
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.match-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.match-keyword {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.match-score-bar {
+  flex: 1;
+  height: 12rpx;
+  background: #e6e6e6;
+  border-radius: 6rpx;
+  margin: 0 16rpx;
+  overflow: hidden;
+}
+
+.match-score-fill {
+  height: 100%;
+  background: #1890ff;
+  border-radius: 6rpx;
+}
+
+.match-score {
+  width: 80rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.action-btn {
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 30rpx;
+  border-radius: 48rpx;
+  background: #fff;
+  color: #333;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+  color: #fff;
+}
+
+.action-btn::after {
+  border: none;
+}

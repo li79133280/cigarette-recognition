@@ -1,0 +1,9 @@
+requests>=2.25.0
+beautifulsoup4>=4.9.0
+lxml>=4.6.0
+jieba>=0.42.0
+pycrypto>=2.6.1
+tencentcloud-sdk-python>=3.0.0
+baidu-aip>=4.16.0
+tenacity>=8.0.0
+aiohttp>=3.8.0

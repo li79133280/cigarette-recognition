@@ -1,0 +1,66 @@
+<!--pages/result/result.wxml-->
+<view class="result-container">
+  <view class="result-card">
+    <!-- 图片展示 -->
+    <image class="result-image" src="{{resultData.image}}" mode="aspectFit" wx:if="{{resultData.image}}"></image>
+    
+    <!-- 主识别结果 -->
+    <view class="main-result">
+      <view class="result-label">识别结果</view>
+      <view class="result-value">{{mainResult}}</view>
+    </view>
+    
+    <!-- 置信度 -->
+    <view class="confidence-section">
+      <view class="section-title">置信度</view>
+      <view class="confidence-bar">
+        <view class="confidence-fill" style="width: {{confidence}}%"></view>
+      </view>
+      <text class="confidence-text">{{confidence}}%</text>
+    </view>
+    
+    <!-- 详细信息 -->
+    <view class="detail-section">
+      <view class="section-title">详细信息</view>
+      <view class="detail-list">
+        <view class="detail-item">
+          <text class="detail-label">品牌</text>
+          <text class="detail-value">{{brand || '未知'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">产地</text>
+          <text class="detail-value">{{origin || '未知'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">价格</text>
+          <text class="detail-value">{{price || '未知'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">识别时间</text>
+          <text class="detail-value">{{resultData.time}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 所有匹配结果 -->
+    <view class="matches-section" wx:if="{{resultData.details && resultData.details.matches}}">
+      <view class="section-title">所有匹配结果</view>
+      <view class="match-list">
+        <view class="match-item" wx:for="{{resultData.details.matches}}" wx:key="index">
+          <text class="match-keyword">{{item.keyword}}</text>
+          <view class="match-score-bar">
+            <view class="match-score-fill" style="width: {{item.score * 100}}%"></view>
+          </view>
+          <text class="match-score">{{(item.score * 100).toFixed(1)}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="action-btn primary" bindtap="reRecognize">重新识别</button>
+    <button class="action-btn" bindtap="saveToLocal">保存到本地</button>
+    <button class="action-btn" open-type="share">分享结果</button>
+  </view>
+</view>

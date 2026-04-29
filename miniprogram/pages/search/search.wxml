@@ -1,0 +1,67 @@
+<!--pages/search/search.wxml-->
+<view class="search-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索香烟品牌/产地" 
+      value="{{keyword}}"
+      bindinput="onInput"
+      bindconfirm="onSearch"
+      confirm-type="search"
+    />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+  
+  <!-- 热门搜索 -->
+  <view class="hot-search" wx:if="{{!keyword && hotSearch.length > 0}}">
+    <view class="section-title">热门搜索</view>
+    <view class="hot-list">
+      <view class="hot-item" wx:for="{{hotSearch}}" wx:key="index" bindtap="onHotSearch" data-keyword="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+  
+  <!-- 搜索结果 -->
+  <view class="result-section" wx:if="{{searchResult}}">
+    <view class="section-title">搜索结果</view>
+    <view class="result-card">
+      <view class="result-brand">{{searchResult.brand}}</view>
+      <view class="result-detail">
+        <view class="detail-row">
+          <text class="detail-label">产地：</text>
+          <text class="detail-value">{{searchResult.origin}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">价格：</text>
+          <text class="detail-value">{{searchResult.price}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">类型：</text>
+          <text class="detail-value">{{searchResult.type}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">焦油量：</text>
+          <text class="detail-value">{{searchResult.tar}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 更多同品牌 -->
+    <view class="more-section" wx:if="{{moreResults.length > 0}}">
+      <view class="section-title">同品牌更多</view>
+      <view class="more-list">
+        <view class="more-item" wx:for="{{moreResults}}" wx:key="index">
+          <text class="more-name">{{item.name}}</text>
+          <text class="more-price">{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 无结果 -->
+  <view class="no-result" wx:if="{{keyword && !searchResult && searched}}">
+    <text>未找到相关香烟信息</text>
+  </view>
+</view>

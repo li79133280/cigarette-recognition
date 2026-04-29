@@ -1,0 +1,55 @@
+<!--pages/camera/camera.wxml-->
+<view class="camera-container">
+  <!-- 预览区 -->
+  <view class="preview-area">
+    <image class="preview-image" src="{{imagePath}}" mode="aspectFit" wx:if="{{imagePath}}"></image>
+    <view class="preview-placeholder" wx:else>
+      <image class="placeholder-icon" src="/images/camera_placeholder.png" mode="aspectFit"></image>
+      <text class="placeholder-text">点击下方按钮拍照或选择图片</text>
+    </view>
+  </view>
+  
+  <!-- 操作区 -->
+  <view class="action-area">
+    <view class="action-buttons">
+      <view class="action-btn" bindtap="takePhoto">
+        <image class="action-icon" src="/images/camera.png" mode="aspectFit"></image>
+        <text class="action-text">拍照</text>
+      </view>
+      
+      <view class="action-btn" bindtap="chooseImage">
+        <image class="action-icon" src="/images/album.png" mode="aspectFit"></image>
+        <text class="action-text">相册</text>
+      </view>
+    </view>
+    
+    <!-- 识别按钮 -->
+    <button 
+      class="recognize-btn {{imagePath ? '' : 'disabled'}}" 
+      bindtap="startRecognize"
+      disabled="{{!imagePath || recognizing}}">
+      {{recognizing ? '识别中...' : '开始识别'}}
+    </button>
+  </view>
+  
+  <!-- 识别结果展示 -->
+  <view class="result-area" wx:if="{{result}}">
+    <view class="result-header">识别结果</view>
+    
+    <view class="result-item" wx:for="{{result.matches}}" wx:key="index">
+      <text class="result-keyword">{{item.keyword}}</text>
+      <view class="result-score-bar">
+        <view class="result-score-fill" style="width: {{item.score * 100}}%"></view>
+      </view>
+      <text class="result-score-text">{{(item.score * 100).toFixed(1)}}%</text>
+    </view>
+    
+    <button class="view-detail-btn" bindtap="viewDetail">查看详情</button>
+  </view>
+  
+  <!-- 加载动画 -->
+  <view class="loading-mask" wx:if="{{recognizing}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">智能识别中...</text>
+  </view>
+</view>

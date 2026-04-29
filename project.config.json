@@ -1,0 +1,67 @@
+{
+  "miniprogramRoot": "miniprogram/",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "appid": "your-appid",
+  "projectname": "cigarette-recognition",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "preloadBackgroundData": false,
+    "minified": true,
+    "newFeature": true,
+    "coverView": true,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": false,
+    "lazyloadPlaceholderEnable": false,
+    "useMultiFrameRuntime": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "enableEngineNative": false,
+    "useIsolateContext": true,
+    "userConfirmedBundleSwitch": false,
+    "packNpmManually": false,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "disableUseStrict": false,
+    "minifyWXML": true,
+    "showES6CompileOption": false,
+    "useCompilerPlugins": false,
+    "hasLoginUser": false
+  },
+  "condition": {
+    "miniprogram": {
+      "list": []
+    }
+  },
+  "srcMiniprogramRoot": "miniprogram/",
+  "isGameTourist": false,
+  "editorSetting": {
+    "width": 375,
+    "height": 812,
+    "maxDeviceWidth": 428,
+    "maxDeviceHeight": 932,
+    "minDeviceWidth": 320,
+    "minDeviceHeight": 668,
+    "autoBeautify": true,
+    "autoSelectDevice": false,
+    "autoCompile": true,
+    "forceHotLoad": false,
+    "showPreviewErrors": true,
+    "enableAutoRender": true,
+    "enableEngineNative": false,
+    "useMultiFrame": true
+  }
+}

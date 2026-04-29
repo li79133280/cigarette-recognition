@@ -1,0 +1,20 @@
+{
+  "name": "cigarette-recognition",
+  "version": "1.0.0",
+  "description": "拍照识别香烟品牌、产地、价格的小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "echo '请使用微信开发者工具打开项目目录'",
+    "build": "npm run build"
+  },
+  "keywords": [
+    "微信小程序",
+    "图像识别",
+    "香烟识别"
+  ],
+  "author": "你的GitHub用户名",
+  "license": "MIT",
+  "dependencies": {
+    "wx-server-sdk": "^2.6.3"
+  }
+}

@@ -1,0 +1,27 @@
+<!--pages/history/history.wxml-->
+<view class="history-container">
+  <view class="history-header">
+    <text class="history-title">识别历史</text>
+    <text class="history-count">共 {{history.length}} 条</text>
+  </view>
+  
+  <view class="history-list" wx:if="{{history.length > 0}}">
+    <view class="history-item" wx:for="{{history}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <image class="history-image" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="history-info">
+        <text class="history-result">{{item.result}}</text>
+        <text class="history-time">{{item.time}}</text>
+      </view>
+      <view class="history-arrow">›</view>
+    </view>
+  </view>
+  
+  <view class="empty-state" wx:else>
+    <image class="empty-icon" src="/images/empty.png" mode="aspectFit"></image>
+    <text class="empty-text">暂无识别记录</text>
+  </view>
+  
+  <view class="clear-btn" wx:if="{{history.length > 0}}" bindtap="clearHistory">
+    清空历史记录
+  </view>
+</view>

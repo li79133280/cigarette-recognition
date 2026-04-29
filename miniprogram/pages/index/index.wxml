@@ -1,0 +1,74 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部欢迎区 -->
+  <view class="header">
+    <view class="title">🔥 香烟识别</view>
+    <view class="subtitle">智能识别香烟品牌、产地、价格</view>
+  </view>
+  
+  <!-- 功能按钮区 -->
+  <view class="feature-grid">
+    <view class="feature-item" bindtap="goToCamera" data-type="camera">
+      <image class="feature-icon" src="/images/camera_big.png" mode="aspectFit"></image>
+      <text class="feature-text">拍照识别</text>
+    </view>
+    
+    <view class="feature-item" bindtap="goToCamera" data-type="album">
+      <image class="feature-icon" src="/images/album.png" mode="aspectFit"></image>
+      <text class="feature-text">相册选择</text>
+    </view>
+    
+    <view class="feature-item" bindtap="goToSearch">
+      <image class="feature-icon" src="/images/search.png" mode="aspectFit"></image>
+      <text class="feature-text">搜索品牌</text>
+    </view>
+    
+    <view class="feature-item" bindtap="goToHistory">
+      <image class="feature-icon" src="/images/history.png" mode="aspectFit"></image>
+      <text class="feature-text">历史记录</text>
+    </view>
+  </view>
+  
+  <!-- 热门品牌区 -->
+  <view class="section">
+    <view class="section-title">🔥 热门品牌</view>
+    <view class="brand-list">
+      <view class="brand-tag" wx:for="{{hotBrands}}" wx:key="index" bindtap="searchBrand" data-brand="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+  
+  <!-- 最新识别区 -->
+  <view class="section" wx:if="{{recentResults.length > 0}}">
+    <view class="section-title">📷 最近识别</view>
+    <view class="recent-list">
+      <view class="recent-item" wx:for="{{recentResults}}" wx:key="index" bindtap="viewResult" data-id="{{item.id}}">
+        <image class="recent-img" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="recent-info">
+          <text class="recent-name">{{item.result}}</text>
+          <text class="recent-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 使用说明 -->
+  <view class="section">
+    <view class="section-title">📖 使用说明</view>
+    <view class="instructions">
+      <view class="instruction-item">
+        <text class="instruction-num">1</text>
+        <text class="instruction-text">点击"拍照识别"拍摄香烟包装</text>
+      </view>
+      <view class="instruction-item">
+        <text class="instruction-num">2</text>
+        <text class="instruction-text">系统自动识别品牌、产地信息</text>
+      </view>
+      <view class="instruction-item">
+        <text class="instruction-num">3</text>
+        <text class="instruction-text">查看详细价格和来源信息</text>
+      </view>
+    </view>
+  </view>
+</view>

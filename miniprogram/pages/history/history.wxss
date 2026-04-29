@@ -1,0 +1,99 @@
+/* pages/history/history.wxss */
+.history-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  background: #fff;
+}
+
+.history-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.history-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.history-list {
+  background: #fff;
+  margin-top: 20rpx;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  background: #eee;
+}
+
+.history-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+
+.history-result {
+  font-size: 28rpx;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.history-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.history-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-top: 30rpx;
+}
+
+/* 清空按钮 */
+.clear-btn {
+  margin: 40rpx 30rpx;
+  text-align: center;
+  color: #ff4d4f;
+  font-size: 28rpx;
+  padding: 20rpx;
+}
