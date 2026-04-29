@@ -103,6 +103,28 @@
   font-weight: 500;
 }
 
+/* 同品牌系列 */
+.variants-section {
+  margin-top: 30rpx;
+}
+
+.variant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.variant-item {
+  background: #e6f7ff;
+  border-radius: 24rpx;
+  padding: 10rpx 24rpx;
+}
+
+.variant-name {
+  font-size: 24rpx;
+  color: #1890ff;
+}
+
 /* 匹配结果 */
 .matches-section {
   margin-top: 30rpx;

@@ -13,7 +13,6 @@ Page({
     if (options.type) {
       this.setData({ type: options.type })
       
-      // 如果是相册模式，自动打开相册选择
       if (options.type === 'album') {
         this.chooseImage()
       }
@@ -29,7 +28,7 @@ Page({
         this.setData({ imagePath: res.tempImagePath })
       },
       fail: (err) => {
-        wx showToast({
+        wx.showToast({
           title: '拍照失败',
           icon: 'none'
         })
@@ -49,7 +48,6 @@ Page({
         })
       },
       fail: (err) => {
-        // 用户取消选择不提示
         if (err.errMsg.indexOf('cancel') === -1) {
           wx.showToast({
             title: '选择图片失败',
@@ -66,13 +64,11 @@ Page({
     
     this.setData({ recognizing: true })
     
-    // 使用百度API识别(如已配置)
     if (app.globalData.baiduApiKey) {
       app.recognizeImage(this.data.imagePath, (res) => {
         this.handleRecognitionResult(res)
       })
     } else {
-      // 模拟识别过程(演示用)
       setTimeout(() => {
         this.handleRecognitionResult(this.mockRecognition())
       }, 2000)
@@ -86,7 +82,6 @@ Page({
       result: res
     })
     
-    // 保存到历史记录
     if (res && res.matches && res.matches.length > 0) {
       this.saveToHistory(res)
     }
@@ -105,7 +100,6 @@ Page({
     
     history.unshift(newRecord)
     
-    // 保持最多50条记录
     if (history.length > 50) {
       history.pop()
     }
@@ -129,15 +123,18 @@ Page({
     }
   },
   
-  // 查看详情
+  // 查看详情 — 通过 URL 参数传递数据，同时保留 globalData 兜底
   viewDetail() {
     if (!this.data.result) return
     
-    // 保存当前结果到全局
+    // 保存到全局作为兜底
     app.globalData.currentResult = this.data.result
+    app.globalData.lastImagePath = this.data.imagePath
     
+    // 通过 URL 传递结果数据（推荐方式）
+    const resultStr = encodeURIComponent(JSON.stringify(this.data.result))
     wx.navigateTo({
-      url: `/pages/result/result?id=${Date.now()}`
+      url: `/pages/result/result?result=${resultStr}`
     })
   },
   

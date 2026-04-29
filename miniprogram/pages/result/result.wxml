@@ -36,8 +36,26 @@
           <text class="detail-value">{{price || '未知'}}</text>
         </view>
         <view class="detail-item">
+          <text class="detail-label">类型</text>
+          <text class="detail-value">{{type || '未知'}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">焦油量</text>
+          <text class="detail-value">{{tar || '未知'}}</text>
+        </view>
+        <view class="detail-item">
           <text class="detail-label">识别时间</text>
           <text class="detail-value">{{resultData.time}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 同品牌系列 -->
+    <view class="variants-section" wx:if="{{variants.length > 0}}">
+      <view class="section-title">同品牌系列</view>
+      <view class="variant-list">
+        <view class="variant-item" wx:for="{{variants}}" wx:key="index">
+          <text class="variant-name">{{item}}</text>
         </view>
       </view>
     </view>

@@ -1,5 +1,6 @@
 // pages/result/result.js
 const app = getApp()
+const cigaretteData = require('../../data/cigarette.json')
 
 Page({
   data: {
@@ -8,12 +9,27 @@ Page({
     confidence: 0,
     brand: '',
     origin: '',
-    price: ''
+    price: '',
+    type: '',
+    tar: '',
+    variants: []
   },
   
   onLoad(options) {
-    // 获取传入的结果数据
-    const result = app.globalData.currentResult
+    // 优先从页面参数获取，兼容 globalData 方式
+    let result = null
+    if (options.result) {
+      try {
+        result = JSON.parse(decodeURIComponent(options.result))
+      } catch (e) {
+        console.error('解析结果数据失败', e)
+      }
+    }
+    
+    // 兜底：从 globalData 获取
+    if (!result) {
+      result = app.globalData.currentResult
+    }
     
     if (result && result.matches && result.matches.length > 0) {
       const mainMatch = result.matches[0]
@@ -29,22 +45,42 @@ Page({
         confidence: (mainMatch.score * 100).toFixed(1),
         brand: details.brand,
         origin: details.origin,
-        price: details.price
+        price: details.price,
+        type: details.type,
+        tar: details.tar,
+        variants: details.variants || []
       })
+    } else {
+      wx.showToast({ title: '未获取到识别结果', icon: 'none' })
     }
   },
   
-  // 获取香烟详细信息
+  // 从 cigarette.json 获取香烟详细信息
   getCigaretteDetails(keyword) {
-    const cigarData = this.getCigarInfo()
+    // 精确匹配
+    if (cigaretteData[keyword]) {
+      const item = cigaretteData[keyword]
+      return {
+        brand: keyword,
+        origin: item.origin || '中国',
+        price: item.price || '待定',
+        type: item.type || '未知',
+        tar: item.tar || '未知',
+        variants: item.variants || []
+      }
+    }
     
-    // 匹配品牌
-    for (const brand in cigarData) {
-      if (keyword.includes(brand)) {
+    // 模糊匹配：关键词包含品牌名
+    for (const brand in cigaretteData) {
+      if (keyword.includes(brand) || brand.includes(keyword)) {
+        const item = cigaretteData[brand]
         return {
           brand: brand,
-          origin: cigarData[brand].origin || '中国',
-          price: cigarData[brand].price || '待定'
+          origin: item.origin || '中国',
+          price: item.price || '待定',
+          type: item.type || '未知',
+          tar: item.tar || '未知',
+          variants: item.variants || []
         }
       }
     }
@@ -52,25 +88,10 @@ Page({
     return {
       brand: keyword,
       origin: '中国',
-      price: '待定'
-    }
-  },
-  
-  // 香烟数据(示例)
-  getCigarInfo() {
-    return {
-      '中华': { origin: '上海', price: '65元/包' },
-      '芙蓉王': { origin: '湖南', price: '25元/包' },
-      '利群': { origin: '浙江', price: '15元/包' },
-      '云烟': { origin: '云南', price: '23元/包' },
-      '玉溪': { origin: '云南', price: '23元/包' },
-      '红塔山': { origin: '云南', price: '10元/包' },
-      '黄鹤楼': { origin: '湖北', price: '30元/包' },
-      '南京': { origin: '江苏', price: '12元/包' },
-      '苏烟': { origin: '江苏', price: '48元/包' },
-      '万宝路': { origin: '美国', price: '35元/包' },
-      '七星': { origin: '日本', price: '30元/包' },
-      '骆驼': { origin: '美国', price: '28元/包' }
+      price: '待定',
+      type: '未知',
+      tar: '未知',
+      variants: []
     }
   },
   
@@ -94,7 +115,6 @@ Page({
   saveToLocal() {
     wx.showLoading({ title: '保存中...' })
     
-    // 保存到本地存储
     const savedList = wx.getStorageSync('savedResults') || []
     savedList.unshift(this.data.resultData)
     
